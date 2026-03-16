@@ -94,12 +94,12 @@ cursor:pointer;
 
 async function askAI(question){
 
-let API_KEY="AIzaSyCgVNdaiVk7CcM9V7gpbgBxTZvieReEs4I";
+let API_KEY="AIzaSyBf1cxvEfhPvsSpgc9nkmaoOAhVUbQj-xQ";
 
 try{
 
 let response = await fetch(
-"https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash-latest:generateContent?key="+API_KEY,
+"https://api.allorigins.win/raw?url=https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key="+API_KEY,
 {
 method:"POST",
 headers:{
