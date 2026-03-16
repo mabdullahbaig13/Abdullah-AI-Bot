@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Abdullah AI Bot</title>
+
+<style>
+body{
+font-family: Arial;
+background:#343541;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+color:white;
+}
+
+#chatbox{
+width:420px;
+background:#444654;
+padding:20px;
+border-radius:10px;
+box-shadow:0 0 10px black;
+display:flex;
+flex-direction:column;
+}
+
+#chatArea{
+height:350px;
+overflow-y:auto;
+margin-bottom:10px;
+display:flex;
+flex-direction:column;
+}
+
+.user{
+background:#d1e7ff;
+padding:8px;
+border-radius:10px;
+margin:5px;
+align-self:flex-end;
+color:black;
+max-width:80%;
+}
+
+.bot{
+background:#e8e8e8;
+padding:8px;
+border-radius:10px;
+margin:5px;
+align-self:flex-start;
+color:black;
+max-width:80%;
+}
+
+#inputArea{
+display:flex;
+gap:5px;
+}
+
+input{
+flex:1;
+padding:10px;
+border-radius:5px;
+border:none;
+}
+
+button{
+padding:10px 15px;
+border:none;
+background:#19c37d;
+color:white;
+border-radius:5px;
+cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div id="chatbox">
+
+<h2>Abdullah AI Bot</h2>
+
+<div id="chatArea"></div>
+
+<div id="inputArea">
+<input id="userInput" placeholder="Type message">
+<button onclick="reply()">Send</button>
+</div>
+
+</div>
+
+<script>
+
+async function askAI(question){
+
+let API_KEY="AIzaSyCgVNdaiVk7CcM9V7gpbgBxTZvieReEs4I";
+
+try{
+
+let response = await fetch(
+"https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash-latest:generateContent?key="+API_KEY,
+{
+method:"POST",
+headers:{
+"Content-Type":"application/json"
+},
+body:JSON.stringify({
+contents:[{
+parts:[{text:question}]
+}]
+})
+});
+
+let data = await response.json();
+
+return data.candidates[0].content.parts[0].text;
+
+}catch(error){
+return "AI response nahi mil raha. Baad me try karein.";
+}
+
+}
+
+async function reply(){
+
+let msg=document.getElementById("userInput").value;
+if(msg.trim()==="") return;
+
+let chat=document.getElementById("chatArea");
+
+chat.innerHTML += "<div class='user'>"+msg+"</div>";
+
+document.getElementById("userInput").value="";
+
+chat.innerHTML += "<div class='bot' id='typing'>Typing...</div>";
+
+chat.scrollTop = chat.scrollHeight;
+
+let botReply = await askAI(msg);
+
+document.getElementById("typing").remove();
+
+chat.innerHTML += "<div class='bot'>"+botReply+"</div>";
+
+chat.scrollTop = chat.scrollHeight;
+
+}
+
+document.getElementById("userInput").addEventListener("keypress",function(event){
+if(event.key==="Enter"){
+reply();
+}
+});
+
+</script>
+
+</body>
+</html>
